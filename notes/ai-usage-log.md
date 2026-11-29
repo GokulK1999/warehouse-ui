@@ -3,3 +3,5 @@
 - Stage 0: Claude read the brief and proposed open decisions and a schedule. User checked tool versions and created the repos.
 - Claude advised Python 3.12. Claude decided A1-A5 (now D1-D5) at the user's request, based on the brief.
 - Unverified so far: claim that SQLite ignores `select_for_update`. To be tested in Stage 1.
+- Python 3.12.16 installed via Homebrew (compiled from source on Intel Mac, ~17 min). Created venv in warehouse-api; installed Django 6.1.3 and DRF 3.18.3 (versions as resolved by pip).
+- User decisions and actions: checked Python/Node versions, created both repos, set up git identity with a private noreply email, installed Python 3.12 and VS Code extensions, and questioned or approved each design choice before it was applied.

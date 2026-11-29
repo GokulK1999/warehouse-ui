@@ -9,3 +9,4 @@
 - D7: Errors: 400 invalid input, 409 state conflict, 403 role.
 - D8: UI polls every 3 s to meet the 5 s requirement.
 - D9: Python 3.12 (3.10 is end-of-life).
+- D10: Django 6.1.3 and DRF 3.18.3, as resolved by pip on Python 3.12. Exact versions pinned in requirements.txt.
