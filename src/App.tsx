@@ -1,5 +1,6 @@
 import { useAuth } from './auth';
 import Login from './Login';
+import WarehouseMap from './WarehouseMap';
 
 export default function App() {
   const { user, loading, logout } = useAuth();
@@ -7,17 +8,24 @@ export default function App() {
   if (loading) return <p className="center">Loading…</p>;
   if (!user) return <Login />;
 
+  const canOperate = user.role === 'technician' || user.role === 'admin';
+
   return (
     <>
       <header className="topbar">
-        <strong>Warehouse</strong>
-        <span className="spacer" />
-        <span data-testid="current-user">{user.username}</span>
-        <span className="badge">{user.role}</span>
-        <button onClick={logout}>Sign out</button>
+        <div className="topbar-inner">
+          <div className="brand"><span className="brand-mark" aria-hidden="true">▦</span> Warehouse</div>
+          <span className="spacer" />
+          <div className="user-chip">
+            <span className="user-name" data-testid="current-user">{user.username}</span>
+            <span className={`badge role-${user.role}`}>{user.role}</span>
+          </div>
+          <button className="secondary" onClick={logout}>Sign out</button>
+        </div>
       </header>
+      
       <main className="page">
-        <p>Signed in. The warehouse map comes in the next part.</p>
+        <WarehouseMap canOperate={canOperate} />
       </main>
     </>
   );

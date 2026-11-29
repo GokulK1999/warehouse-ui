@@ -24,7 +24,11 @@ export default function Login() {
 
   return (
     <main className="login">
-      <h1>Warehouse Management</h1>
+      <div className="login-brand">
+        <div className="brand-mark" aria-hidden="true">▦</div>
+        <h1>Warehouse Management</h1>
+        <p>Sign in to continue</p>
+      </div>
       <form onSubmit={onSubmit} className="card">
         <label htmlFor="username">Username</label>
         <input id="username" autoComplete="username" value={username}

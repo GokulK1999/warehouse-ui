@@ -34,3 +34,8 @@
 - D30: UI config: HOST/PORT for the dev server; API URL from VITE_API_BASE_URL, REACT_APP_API_BASE_URL or API_BASE_URL (first set wins), baked in at build time via Vite define.
 - D31: Token stored in localStorage under one key; a single 401 handler logs the user out; the client parses both API error shapes (D23).
 - D32: UI toolchain as resolved by npm: React 19.3.1, Vite 8.4.0, TypeScript 7.0.2.
+- D33: Map polls every 3 s, pauses when the tab is hidden, refetches on return; a request counter drops stale responses. Actions refresh immediately.
+- D34: Dialogs use the native <dialog> element (focus trap and Esc built in), no library.
+- D35: Cell state is never colour-only: symbol + text (○ Free, ● Occupied, ⇄ Transfer) and a dashed border for A1.
+- D36: Load dialog offers only free storage locations, but the server re-validates; field errors from the API are shown under the matching input.
+- D37: Unload requires a confirm step; Load/Unload buttons are hidden for auditors as a convenience only (backend enforces roles).
