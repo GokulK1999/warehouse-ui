@@ -8,3 +8,4 @@
 - Stage 1 part 1: Claude wrote models and settings edits from memory; verified by the user's real check/makemigrations/migrate/sqlmigrate output (all passed). User verified the partial indexes in sqlite_master. User skipped the paper ER exercise.
 - Stage 1 part 2: Claude wrote services.py and tests from memory. User ran them: 12 tests passed. User verified has_select_for_update is False on SQLite.
 - Stage 2 part 1: Claude wrote auth, permissions, views, urls and API tests from memory (DRF 3.18 / Django 6.1 newer than Claude's knowledge). Not verified until the user's test output.
+- Stage 2 part 2: Claude wrote user-admin endpoints, dashboard endpoint, history calculation and tests from memory. User ran the tests: 43 passed (Claude had predicted 45; the prediction was a miscount).

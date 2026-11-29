@@ -4,7 +4,7 @@
 - D2: Daily occupancy = occupied storage locations at 23:59:59 IST, derived from timestamps. Today = now.
 - D3: DRF token authentication (UI and API are on separate origins).
 - D4: Custom User model with a `role` field (admin, auditor, technician).
-- D5: Soft-delete users (`is_active=False`). No self-deactivation, no removing the last admin.
+- D5 (refined): Admin accounts cannot be modified through the API; the API only assigns auditor/technician. This makes self-deactivation and removing the last admin impossible by construction. Trade-off: no demoting admins from the UI.
 - D6: Pallet number and barcode are unique among in-stock pallets only.
 - D7: Errors: 400 invalid input, 409 state conflict, 403 role.
 - D8: UI polls every 3 s to meet the 5 s requirement.
@@ -21,3 +21,8 @@
 - D19: Login returns the same 401 message for unknown user, wrong password and inactive user. Logout deletes the token server-side.
 - D20: Map endpoint returns all 25 cells with state (free/occupied/transfer) and pallet details in one call; the UI polls it.
 - Known limitations: tokens don't expire, no login rate limiting, token stored in browser storage.
+- D21: Password policy: 12-128 characters, no whitespace, plus Django validators. Reset revokes the target's tokens (except the admin's own).
+- D22: History day = end of local (Asia/Kolkata) day, 23:59:59.999999; today's point is as of now. Counted from pallet loaded_at/unloaded_at.
+- D23: User-admin validation errors use DRF's {field: [messages]} shape; service errors use {detail, field}. The UI must handle both.
+- D24: Usernames are unique case-insensitively (app-level check; the database constraint is case-sensitive).
+- Known limitation: any admin can reset another admin's password.
