@@ -30,3 +30,7 @@
 - D26: Demo history = 12 fixed DEMO-xxx pallets loaded 09:00 and unloaded 15:00 local, 1-6 days ago; the 7-day chart is [2,4,6,7,8,8,8] for any fresh database (hand-calculated; confirmed by a test and a real HTTP call).
 - D27: Settings env-driven: DJANGO_SECRET_KEY (insecure fallback; hosted must set), DJANGO_DEBUG (default off), DJANGO_ALLOWED_HOSTS, CORS_ALLOWED_ORIGINS (trailing slashes stripped), SQLITE_PATH.
 - D28: /health/ is unauthenticated and runs SELECT 1; returns 503 if the database is unreachable.
+- D29: UI styling is plain CSS (no component library): fewer dependencies, every line explainable.
+- D30: UI config: HOST/PORT for the dev server; API URL from VITE_API_BASE_URL, REACT_APP_API_BASE_URL or API_BASE_URL (first set wins), baked in at build time via Vite define.
+- D31: Token stored in localStorage under one key; a single 401 handler logs the user out; the client parses both API error shapes (D23).
+- D32: UI toolchain as resolved by npm: React 19.3.1, Vite 8.4.0, TypeScript 7.0.2.
