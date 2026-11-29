@@ -26,3 +26,7 @@
 - D23: User-admin validation errors use DRF's {field: [messages]} shape; service errors use {detail, field}. The UI must handle both.
 - D24: Usernames are unique case-insensitively (app-level check; the database constraint is case-sensitive).
 - Known limitation: any admin can reset another admin's password.
+- D25: Seed reads EVAL_* env vars, sets evaluator passwords without validating them (so valid evaluator credentials can never crash setup), and is non-destructive: get-or-create for locations/shuttle, skips existing demo pallets, updates accounts only when role/active/password differ and revokes tokens on password change.
+- D26: Demo history = 12 fixed DEMO-xxx pallets loaded 09:00 and unloaded 15:00 local, 1-6 days ago; the 7-day chart is [2,4,6,7,8,8,8] for any fresh database (hand-calculated; confirmed by a test and a real HTTP call).
+- D27: Settings env-driven: DJANGO_SECRET_KEY (insecure fallback; hosted must set), DJANGO_DEBUG (default off), DJANGO_ALLOWED_HOSTS, CORS_ALLOWED_ORIGINS (trailing slashes stripped), SQLITE_PATH.
+- D28: /health/ is unauthenticated and runs SELECT 1; returns 503 if the database is unreachable.

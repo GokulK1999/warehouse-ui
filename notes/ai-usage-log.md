@@ -9,3 +9,4 @@
 - Stage 1 part 2: Claude wrote services.py and tests from memory. User ran them: 12 tests passed. User verified has_select_for_update is False on SQLite.
 - Stage 2 part 1: Claude wrote auth, permissions, views, urls and API tests from memory (DRF 3.18 / Django 6.1 newer than Claude's knowledge). Not verified until the user's test output.
 - Stage 2 part 2: Claude wrote user-admin endpoints, dashboard endpoint, history calculation and tests from memory. User ran the tests: 43 passed (Claude had predicted 45; the prediction was a miscount).
+- Stage 3: Claude wrote the seed command, health view, env settings, CORS config, evaluation.json and tests from memory. User ran the tests (50 passed), ran migrate and seed_demo twice on a fresh temp database (second run created 0 pallets), and called the login and dashboard endpoints over HTTP; history matched the hand calculation.
