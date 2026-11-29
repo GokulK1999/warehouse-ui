@@ -6,3 +6,4 @@
 - Python 3.12.16 installed via Homebrew (compiled from source on Intel Mac, ~17 min). Created venv in warehouse-api; installed Django 6.1.3 and DRF 3.18.3 (versions as resolved by pip).
 - User decisions and actions: checked Python/Node versions, created both repos, set up git identity with a private noreply email, installed Python 3.12 and VS Code extensions, and questioned or approved each design choice before it was applied.
 - Stage 1 part 1: Claude wrote models and settings edits from memory; verified by the user's real check/makemigrations/migrate/sqlmigrate output (all passed). User verified the partial indexes in sqlite_master. User skipped the paper ER exercise.
+- Stage 1 part 2: Claude wrote services.py and tests from memory. User ran them: 12 tests passed. User verified has_select_for_update is False on SQLite.

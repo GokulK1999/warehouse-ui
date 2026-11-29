@@ -13,3 +13,7 @@
 - D11: In-stock uniqueness (location, pallet_number, barcode) via partial unique indexes. Quantity > 0 and battery <= 100 via check constraints.
 - D12: Foreign keys to User and Location use PROTECT.
 - D13: A1 and blank-value rules enforced in the service layer, not the database.
+- D14: Load/unload rules live in warehouse/services.py; views stay thin. Service errors carry an HTTP status (400/404/409).
+- D15: Pallet number and barcode comparisons are case-sensitive, after trimming whitespace.
+- D16: Quantity must be an integer from 1 to 1,000,000.
+- D17: SQLite has no row locking (Django reports has_select_for_update=False). Correctness relies on partial unique indexes plus IntegrityError to 409 mapping; select_for_update is active on Postgres.
