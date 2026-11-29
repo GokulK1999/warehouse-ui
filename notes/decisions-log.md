@@ -10,3 +10,6 @@
 - D8: UI polls every 3 s to meet the 5 s requirement.
 - D9: Python 3.12 (3.10 is end-of-life).
 - D10: Django 6.1.3 and DRF 3.18.3, as resolved by pip on Python 3.12. Exact versions pinned in requirements.txt.
+- D11: In-stock uniqueness (location, pallet_number, barcode) via partial unique indexes. Quantity > 0 and battery <= 100 via check constraints.
+- D12: Foreign keys to User and Location use PROTECT.
+- D13: A1 and blank-value rules enforced in the service layer, not the database.
