@@ -41,3 +41,6 @@
 - D37: Unload requires a confirm step; Load/Unload buttons are hidden for auditors as a convenience only (backend enforces roles).
 - D38: UI visual design uses CSS variables (one palette, one radius/shadow), system font stack, role-coloured badges. No UI library.
 - D39: Timestamps in the UI are formatted explicitly (en-IN, "23 Nov 2026, 09:00 am") so they can't be misread as month/day.
+- D40: Navigation uses the URL hash (#/map, #/shuttle, #/dashboard), no router library. Nav links are filtered by role; a direct visit to a forbidden route shows a "no access" message. The API enforces roles regardless.
+- D41: Occupancy chart is hand-drawn SVG (stacked occupied/free bars with printed numbers, so state is not colour-only) with the daily definition stated on the page. No chart library.
+- D42: Shuttle and dashboard pages poll every 5 s through one shared usePolling hook (pauses when the tab is hidden, drops stale responses).

@@ -20,3 +20,26 @@ export interface Cell {
   state: CellState;
   pallet: Pallet | null;
 }
+
+export interface ShuttleInfo {
+  identifier: string;
+  status: string;
+  battery_percent: number;
+}
+
+export interface HistoryPoint {
+  date: string; // YYYY-MM-DD, Asia/Kolkata day
+  occupied: number;
+  free: number;
+}
+
+export interface DashboardData {
+  generated_at: string;
+  total_storage: number;
+  occupied: number;
+  free: number;
+  utilisation_percent: number;
+  history: HistoryPoint[];
+  in_stock_pallets: Pallet[];
+  recently_unloaded: Pallet[];
+}
