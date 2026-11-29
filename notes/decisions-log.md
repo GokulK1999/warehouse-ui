@@ -17,3 +17,7 @@
 - D15: Pallet number and barcode comparisons are case-sensitive, after trimming whitespace.
 - D16: Quantity must be an integer from 1 to 1,000,000.
 - D17: SQLite has no row locking (Django reports has_select_for_update=False). Correctness relies on partial unique indexes plus IntegrityError to 409 mapping; select_for_update is active on Postgres.
+- D18: Admin implicitly passes every role check; endpoints declare the roles they allow (technician for load/unload, any logged-in user for map and shuttle).
+- D19: Login returns the same 401 message for unknown user, wrong password and inactive user. Logout deletes the token server-side.
+- D20: Map endpoint returns all 25 cells with state (free/occupied/transfer) and pallet details in one call; the UI polls it.
+- Known limitations: tokens don't expire, no login rate limiting, token stored in browser storage.

@@ -7,3 +7,4 @@
 - User decisions and actions: checked Python/Node versions, created both repos, set up git identity with a private noreply email, installed Python 3.12 and VS Code extensions, and questioned or approved each design choice before it was applied.
 - Stage 1 part 1: Claude wrote models and settings edits from memory; verified by the user's real check/makemigrations/migrate/sqlmigrate output (all passed). User verified the partial indexes in sqlite_master. User skipped the paper ER exercise.
 - Stage 1 part 2: Claude wrote services.py and tests from memory. User ran them: 12 tests passed. User verified has_select_for_update is False on SQLite.
+- Stage 2 part 1: Claude wrote auth, permissions, views, urls and API tests from memory (DRF 3.18 / Django 6.1 newer than Claude's knowledge). Not verified until the user's test output.
