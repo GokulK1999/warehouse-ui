@@ -39,3 +39,5 @@
 - D35: Cell state is never colour-only: symbol + text (○ Free, ● Occupied, ⇄ Transfer) and a dashed border for A1.
 - D36: Load dialog offers only free storage locations, but the server re-validates; field errors from the API are shown under the matching input.
 - D37: Unload requires a confirm step; Load/Unload buttons are hidden for auditors as a convenience only (backend enforces roles).
+- D38: UI visual design uses CSS variables (one palette, one radius/shadow), system font stack, role-coloured badges. No UI library.
+- D39: Timestamps in the UI are formatted explicitly (en-IN, "23 Nov 2026, 09:00 am") so they can't be misread as month/day.
