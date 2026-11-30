@@ -7,11 +7,16 @@ const fmt = (iso: string) =>
     day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit',
   });
 
-function Stat({ label, value, testId }: { label: string; value: string | number; testId: string }) {
+function Stat({ label, value, testId, tone, percent }: {
+  label: string; value: string | number; testId: string; tone: string; percent?: number;
+}) {
   return (
-    <div className="stat card">
+    <div className={`stat card tone-${tone}`}>
       <span className="stat-label">{label}</span>
       <strong className="stat-value" data-testid={testId}>{value}</strong>
+      {percent !== undefined && (
+        <div className="meter" aria-hidden="true"><div style={{ width: `${Math.min(100, percent)}%` }} /></div>
+      )}
     </div>
   );
 }
@@ -59,10 +64,11 @@ export default function Dashboard() {
       {error && <p role="alert" className="error">Connection problem: {error} Showing last known values.</p>}
 
       <div className="stats">
-        <Stat label="Occupied" value={data.occupied} testId="stat-occupied" />
-        <Stat label="Free" value={data.free} testId="stat-free" />
-        <Stat label="Storage locations" value={data.total_storage} testId="stat-total" />
-        <Stat label="Utilisation" value={`${data.utilisation_percent}%`} testId="stat-utilisation" />
+        <Stat label="Occupied" value={data.occupied} testId="stat-occupied" tone="red" />
+        <Stat label="Free" value={data.free} testId="stat-free" tone="green" />
+        <Stat label="Storage locations" value={data.total_storage} testId="stat-total" tone="blue" />
+        <Stat label="Utilisation" value={`${data.utilisation_percent}%`} testId="stat-utilisation"
+          tone="violet" percent={data.utilisation_percent} />
       </div>
 
       <div className="card section">
