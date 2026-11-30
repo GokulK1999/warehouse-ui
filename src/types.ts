@@ -43,3 +43,12 @@ export interface DashboardData {
   in_stock_pallets: Pallet[];
   recently_unloaded: Pallet[];
 }
+
+export interface ManagedUser {
+  id: number;
+  username: string;
+  role: 'admin' | 'auditor' | 'technician';
+  is_active: boolean;
+  date_joined: string;
+  last_login: string | null;
+}

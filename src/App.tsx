@@ -4,6 +4,7 @@ import Dashboard from './Dashboard';
 import Login from './Login';
 import ShuttlePage from './ShuttlePage';
 import WarehouseMap from './WarehouseMap';
+import UsersPage from './UsersPage';
 
 interface RouteDef {
   key: string;
@@ -15,6 +16,7 @@ const ROUTES: RouteDef[] = [
   { key: 'map', label: 'Map', roles: null },
   { key: 'shuttle', label: 'Shuttle', roles: null },
   { key: 'dashboard', label: 'Dashboard', roles: ['auditor'] },
+  { key: 'users', label: 'Users', roles: [] },
 ];
 
 const currentKey = () => window.location.hash.replace(/^#\/?/, '') || 'map';
@@ -56,6 +58,8 @@ export default function App() {
     content = <WarehouseMap canOperate={canOperate} />;
   } else if (route.key === 'shuttle') {
     content = <ShuttlePage />;
+  } else if (route.key === 'users') {
+    content = <UsersPage />;
   } else {
     content = <Dashboard />;
   }

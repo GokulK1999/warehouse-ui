@@ -45,3 +45,4 @@
 - D41: Occupancy chart is hand-drawn SVG (stacked occupied/free bars with printed numbers, so state is not colour-only) with the daily definition stated on the page. No chart library.
 - D42: Shuttle and dashboard pages poll every 5 s through one shared usePolling hook (pauses when the tab is hidden, drops stale responses).
 - D43: Deadline treated as ~5 PM IST on 1 Dec (about 100 hours after the invitation email), earlier than the stated midnight. Target submission: ~3 PM.
+- D44: User admin UI at #/users (admin only in nav and route; backend enforces). Admin rows and the signed-in admin's own row are read-only, mirroring the backend rule (D5).
