@@ -47,3 +47,6 @@
 - D43: Deadline treated as ~5 PM IST on 1 Dec (about 100 hours after the invitation email), earlier than the stated midnight. Target submission: ~3 PM.
 - D44: User admin UI at #/users (admin only in nav and route; backend enforces). Admin rows and the signed-in admin's own row are read-only, mirroring the backend rule (D5).
 - D45: Visual polish pass before deployment: styled native selects (not a custom widget, to keep accessibility and test reliability), SVG chart with tooltip/trend/entry animation, split-screen login, reduced-motion respected. No new dependencies; all data-testids and labels unchanged.
+- D43: Hosting: UI and API on Vercel (Hobby, free); database on Neon free Postgres (US East 1, no card, no expiry). Vercel's serverless functions have no durable disk, so hosted data lives in Neon.
+- D44: settings.py uses DATABASE_URL (Postgres via dj-database-url + psycopg) when set; otherwise SQLite at SQLITE_PATH, so local evaluation is unchanged. conn_max_age=0 and server-side cursors disabled for Neon's pooled connections. Python pinned to 3.12 (.python-version).
+- D45: Hosted migrate and seed_demo were run once from a local machine against Neon, with hosted passwords supplied through environment variables only (never committed). Cold starts after idle periods are expected on both free tiers.
