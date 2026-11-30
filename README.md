@@ -20,7 +20,7 @@ A small warehouse management application: a 5×5 floor (A1 is the transfer point
 
 ## Supported runtimes
 
-- Node.js 20 or newer (`engines` in package.json)
+- Node.js 20.19+ or 22.12+ (required by Vite 8; `engines` in package.json)
 - Python 3.12 for the API
 - Chromium, installed through Playwright, for the tests
 
@@ -92,3 +92,11 @@ The suite starts no servers itself. It runs one worker, because the tests share 
 - **Live updates use polling** (every 3 s on the map, every 5 s on the dashboard and shuttle), not push.
 - **Test traces:** the Playwright suite leaves deactivated `e2e_*` users, and test pallets in the "Recently unloaded" list, as harmless traces.
 - **Hosting plan:** Vercel Hobby is for non-commercial use, which fits this assessment.
+
+## Libraries and attribution
+
+No templates, starter kits or other people's code were used. The Django project was created with `django-admin startproject` and the Vite configuration was written by hand; everything else was written for this assessment with AI assistance (see [AI_USAGE.md](AI_USAGE.md)).
+
+- **API:** Django, Django REST Framework (token auth), django-cors-headers, dj-database-url, psycopg. Versions are pinned in `requirements.txt`.
+- **UI:** React, Vite, TypeScript, and Playwright for the tests. Versions are in `package.json`. No UI component, chart or router libraries are used.
+- **Hosting:** Vercel (UI and API, Hobby plan) and Neon (PostgreSQL, Free plan).
